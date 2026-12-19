@@ -1,7 +1,14 @@
-# Matriz de testes: minimo-2027-dados
+# Matriz de testes (A65): minimo-2027-dados
 
-Ferramenta real com comando; menção não conta. N/A só por
-superfície inexistente, com motivo.
+Matriz de camadas de teste do item A65 da baseline: cada camada com
+ferramenta real e comando executável; menção em documento não conta.
+Evidência amarrada ao HEAD `df4734b14c4b180f8f530026f2ff7d889ddb6cd7`,
+cujo CI completo fechou verde em 19/12/2026 (58 testes, coverage de
+96% com `fail_under = 90`, mutação 4 de 4 mortos com break 100, axe
+com 0 violações critical/serious, budget de 18.841 de 21.667 bytes).
+N/A só por superfície inexistente, com motivo escrito na própria
+linha. Nenhum GAP aberto nesta matriz em 19/12/2026: camada sem
+superfície entra como N/A nomeado, nunca como conformidade declarada.
 
 | Camada | Ferramenta/comando | Estado |
 |---|---|---|
@@ -9,19 +16,20 @@ superfície inexistente, com motivo.
 | Números conferidos à mão (MEI, BPC, custo) | `tests/test_calculo.py` | PASSA |
 | Qualidade de dados (duplicata, fonte vazia, data inválida) | `tests/test_validate.py` | PASSA |
 | Reprodução determinística e cross-engine | `scripts/reproduzir.py`, `scripts/analyze.py` (DuckDB e Polars) | PASSA |
-| Coverage com threshold (ratchet) | `coverage run -m pytest` com `fail_under = 90` | PASSA |
+| Coverage com threshold (ratchet) | `coverage run -m pytest` com `fail_under = 90` em `pyproject.toml` | PASSA |
 | Mutação com break | `scripts/mutation_check.py` (break 100, 4 mutantes nomeados) | PASSA |
 | Typecheck e lint | `mypy src`, ruff no CI, `scripts/lint_format.py` | PASSA |
 | Fuzz e propriedades | `tests/test_fuzz.py` (seed fixa) | PASSA |
 | Axe e acessibilidade | `node scripts/axe-check.mjs` (axe-core, 0 critical/serious) | PASSA |
-| Regressão visual e QA em 3 viewports | snapshot estrutural; screenshots 1440x900, 768x1024 e 390x844 olhados | PASSA |
-| Performance budget | `node scripts/perf-budget.mjs` (bytes medidos mais 15%) | PASSA |
+| Regressão visual e QA em 3 viewports | `scripts/visual-baseline.sh`, baselines em `tests/visual-baselines/` e snapshot estrutural; screenshots 1440x900, 768x1024 e 390x844 olhados | PASSA |
+| Performance budget | `node scripts/perf-budget.mjs` com `scripts/perf-budget.json` (18.841 de 21.667 bytes medidos) | PASSA |
 | Frescor de dados | `scripts/check_frescor.py` e workflow agendado (validade de 45 dias) | PASSA |
-| innerHTML seguro | teste reprova `innerHTML`, `eval` e `document.write` | PASSA |
-| Console silencioso | sem `console.` na página e CSP sem unsafe | PASSA |
+| innerHTML seguro | `tests/test_elevacao.py` reprova `innerHTML`, `eval` e `document.write` | PASSA |
+| Console silencioso | CI reprova `console.` em `docs/app.js`; CSP sem unsafe | PASSA |
 | Estados de UI e extremos | `tests/test_estados_ui.py` (carregando, vazio, erro) | PASSA |
+| Identidade e personalidade | `tests/test_design_personalidade.py` (tokens próprios, sem paleta de outro projeto) | PASSA |
 | SAST, segredos e dependências | CodeQL, Gitleaks, TruffleHog, pip-audit, Trivy, zizmor, dependency review, SBOM, Scorecard, Socket | PASSA (CI) |
-| DAST | ZAP baseline, falha em HIGH | PASSA (CI) |
+| DAST | ZAP baseline no CI, falha em HIGH | PASSA (CI) |
 | Notebook executado | nbconvert sobre `notebooks/minimo-2027-dados.ipynb` | PASSA |
-| E2E de backend ou API própria | sem backend | N/A: página estática e pipeline offline |
+| E2E de backend ou API própria | sem backend nem API própria | N/A: página estática e pipeline offline |
 | Mobile ou desktop nativo, IoT/HIL | sem superfície | N/A: superfície inexistente |

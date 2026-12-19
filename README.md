@@ -84,7 +84,11 @@ fica fora, e o reajuste acima do piso depende do INPC fechado de
 Página estática com CSP, sem `innerHTML`, console silencioso,
 workflows com actions por SHA e permissões mínimas, Gitleaks,
 pip-audit, CodeQL, SBOM e Dependabot com cooldown. Detalhe em
-`SECURITY.md` e `THREAT-MODEL.md`.
+`SECURITY.md` e `THREAT-MODEL.md`. A matriz de testes (A65), camada
+a camada com ferramenta e comando por camada, está em
+[docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md); a auditoria
+especializada com veredito e evidência por auditor está em
+[docs/AUDITORIA-ESPECIALIZADA.md](docs/AUDITORIA-ESPECIALIZADA.md).
 
 Canário de detecção (A49): a URL abaixo alerta o mantenedor se for
 acessada e nunca deve ser acessada pela equipe:

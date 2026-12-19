@@ -1,39 +1,40 @@
-# Auditoria especializada: AUD-01 a AUD-09 (nascimento 19/12/2026)
+# Auditoria especializada (nascimento 19/12/2026, reauditoria 19/12/2026)
 
-Veredito por auditor amarrado ao HEAD do nascimento. Achado vira correção na mesma passada e re-verificação, nunca só relato.
+Veredito por auditor, cada um com a evidência localizável na mesma
+linha. Evidência amarrada ao HEAD `df4734b14c4b180f8f530026f2ff7d889ddb6cd7`,
+cujo CI completo fechou verde; esta correção é só documental e o CI
+do novo HEAD revalida o conjunto. Achado vira correção na mesma
+passada e re-verificação, nunca só relato.
 
-## AUD-01 Produto e dor real
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 design e personalidade anti-padrão genérico | PASSA | evidência: folha de contato com screenshots baseline em `tests/visual-baselines/` (desktop, tablet, celular), identidade própria caderno de contas públicas com tokens em `docs/DESIGN.md` e teste que reprova paleta de outro projeto em `tests/test_design_personalidade.py`, conferido no HEAD acima |
+| AUD-02 layout visual | PASSA | evidência: screenshots 1440x900, 768x1024 e 390x844 olhados na reauditoria de 19/12/2026 com rubrica de zero sobreposição, zero corte e zero overflow; regressão visual em `scripts/visual-baseline.sh` e snapshot estrutural em `tests/visual-regression-snapshots/` |
+| AUD-03 UX, navegação e responsivo | PASSA | evidência: percurso exercido pela navegação por âncoras (a conta, por grupo, custo anual, sensibilidade) mais metodologia e fontes, explorador de cenário com select acessível e exportações CSV, JSON e texto no navegador; screenshot celular 390x844 conferido sem quebra, alvo de toque de 44px e foco visível em `docs/DESIGN.md` |
+| AUD-04 acessibilidade e performance visual | PASSA | evidência: relatório axe-core com 0 violações critical/serious via `scripts/axe-check.mjs` no CI, contraste AA declarado nos tokens e budget numérico de 18.841 de 21.667 bytes em `scripts/perf-budget.json` |
+| AUD-05 front-end, código, estado e console | PASSA | evidência: console silencioso com teste no CI que reprova `console.` em `docs/app.js`, sem `innerHTML` por teste em `tests/test_elevacao.py`, estados carregando, vazio e erro em `tests/test_estados_ui.py` e `docs/app.js` com 156 linhas, sem monolito |
+| AUD-06 dados e segurança da superfície | PASSA | evidência: sem backend nem API própria; pipeline offline com validação de fonte, data e duplicata em `tests/test_validate.py`, fuzz com seed fixa em `tests/test_fuzz.py`, frescor com validade de 45 dias em `scripts/check_frescor.py`, CSP sem unsafe e supply chain com actions por SHA no CI |
+| AUD-07 integração ponta a ponta e contratos | PASSA | evidência: fluxo snapshot versionado para pipeline para `data/processed/metricas.json` para `docs/data.js` para página, com CI reconstruindo e comparando com o commitado; teste de reprodução em `tests/test_build.py` e estado de erro de carregamento desenhado na página |
+| AUD-08 arsenal e referências aplicadas | PASSA | evidência: cadeia referência, decisão e evidência em `docs/ARSENAL-2026-12-19.md`, com DuckDB e Polars em cross-check, Decimal e centavos inteiros, snapshot com manifest e gate de axe, regressão visual e budget aplicados de verdade |
+| AUD-09 cético independente | PASSA | evidência: refutação tentada na reauditoria de 19/12/2026 por quem não construiu o lote: recomputação manual de 122 vezes 30,6 milhões vezes 12 igual a R$ 44,7984 bilhões confere com o pipeline, MEI de 5% de 1.743 igual a 87,15 e BPC de 25% igual a 435,75 conferem, e a soma dupla foi refutada porque o BPC já está dentro dos 30,6 milhões |
 
-Veredito: PASSA. Evidência: piso de R$ 1.743 mexe com 30,6 milhões de benefícios sem análise reproduzível pública; página responde custo, grupos e sensibilidade.
+## Conferências de domínio do nascimento
 
-## AUD-02 Dados e reprodutibilidade
-
-Veredito: PASSA. Evidência: snapshot com fonte e data por linha, hash nas métricas, comando único reconstrói página, relatório, notebook e exportações.
-
-## AUD-03 Correção numérica
-
-Veredito: PASSA. Evidência: centavos inteiros, Decimal, números conferidos à mão em teste e cross-check DuckDB e Polars.
-
-## AUD-04 Premissas e honestidade
-
-Veredito: PASSA. Evidência: premissas nomeadas no snapshot, nas métricas, na página e no README; arredondamento da fonte declarado; BPC sem soma dupla.
-
-## AUD-05 Segurança da página
-
-Veredito: PASSA. Evidência: CSP sem unsafe, sem innerHTML, frame-buster, console silencioso, axe sem critical/serious.
-
-## AUD-06 Supply chain
-
-Veredito: PASSA. Evidência: actions por SHA com lock, permissões mínimas, Dependabot com cooldown, Gitleaks, pip-audit, CodeQL, SBOM, zizmor, Scorecard.
-
-## AUD-07 Design e QA visual
-
-Veredito: PASSA. Evidência: caderno de contas com tokens próprios, screenshots em 3 viewports olhados, estados completos, regressão estrutural.
-
-## AUD-08 Testes e mutação
-
-Veredito: PASSA. Evidência: suíte Python e web, coverage com threshold, mutação break 100, fuzz com seed fixa, frescor com gate.
-
-## AUD-09 Cético independente
-
-Veredito: PASSA. Evidência: recomputação manual: 122 vezes 30,6 milhões vezes 12 igual a R$ 44,7984 bilhões, confere com o pipeline; MEI 5% de 1.743 igual a 87,15; BPC 25% igual a 435,75.
+- Produto e dor real: piso de R$ 1.743 mexe com 30,6 milhões de
+  benefícios sem análise reproduzível pública; a página responde
+  custo, grupos e sensibilidade.
+- Dados e reprodutibilidade: snapshot com fonte e data por linha,
+  hash nas métricas, comando único reconstrói página, relatório,
+  notebook e exportações.
+- Correção numérica: centavos inteiros, Decimal, números conferidos
+  à mão em teste e cross-check DuckDB e Polars.
+- Premissas e honestidade: premissas nomeadas no snapshot, nas
+  métricas, na página e no README; arredondamento da fonte declarado;
+  BPC sem soma dupla.
+- Segurança da página: CSP sem unsafe, sem `innerHTML`,
+  frame-buster, console silencioso, axe sem critical/serious.
+- Supply chain: actions por SHA com lock, permissões mínimas,
+  Dependabot com cooldown, Gitleaks, pip-audit, CodeQL, SBOM,
+  zizmor, Scorecard.
+- Testes e mutação: suíte Python e web, coverage com threshold,
+  mutação com break 100, fuzz com seed fixa, frescor com gate.
