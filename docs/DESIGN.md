@@ -31,3 +31,11 @@ Screenshots desktop 1440x900, tablet 768x1024 e celular 390x844
 olhados no nascimento, sem sobreposição, corte ou overflow.
 Regressão estrutural em `tests/visual-regression-snapshots/` e
 gate conjunto de axe, console silencioso e budget de bytes.
+
+## Diferenciação AUD-01 em 2026-12-19
+
+Vizinho do par semelhante: `mcp-cve-dados` (semelhança de assinatura de
+layout 0,821 antes e 0,386 depois, limiar 0,80). A
+diferenciação é de composição, não de paleta: o caderno virou razão contábil: índice lateral fixo das seções no lugar da navegação sob o título, capa em duas colunas com o resumo ao lado do título, os três números como extrato em linhas com valor à esquerda e explicação à direita, e cada seção como lançamento com o título no trilho da margem.
+Semelhança máxima contra o conjunto das 119 Pages depois da mudança:
+0,386 (o próprio par, empatado com divida-que-pesa).

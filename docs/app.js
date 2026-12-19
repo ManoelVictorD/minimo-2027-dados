@@ -18,7 +18,7 @@ function barras(alvo, itens, rotulo, valor, textoValor, nota, classeBarra) {
   var maximo = 0;
   itens.forEach(function (item) { maximo = Math.max(maximo, valor(item)); });
   if (!itens.length || maximo === 0) {
-    alvo.appendChild(el('p', 'nota', 'Nenhum registro nesta série.'));
+    alvo.appendChild(el('p', 'nota-margem', 'Nenhum registro nesta série.'));
     return;
   }
   itens.forEach(function (item) {
@@ -114,7 +114,7 @@ function iniciar() {
       return;
     }
     erro.textContent = '';
-    var caixa = el('div', 'veredito',
+    var caixa = el('div', 'veredito-caderno',
       item.cenario + ': piso de ' + item.piso + ', diferença de ' +
       item.delta + ' por mês para 30,6 milhões de benefícios. ' +
       'Custo anual estimado de ' + item.custo_anual +

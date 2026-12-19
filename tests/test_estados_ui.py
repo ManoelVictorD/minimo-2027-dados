@@ -7,7 +7,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 def test_carregando_skeleton_e_remocao():
     html = (RAIZ / "docs/index.html").read_text("utf-8")
     assert "Carregando as contas" in html
-    assert 'class="carregando-skeleton"' in html
+    assert 'class="carregando-caderno-skeleton"' in html
     assert 'role="status"' in html
     js = (RAIZ / "docs/app.js").read_text("utf-8")
     assert "alvo.textContent = ''" in js

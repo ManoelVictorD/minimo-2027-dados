@@ -21,16 +21,16 @@ body{margin:0;color:var(--tinta);font-family:var(--fonte-texto);
       transparent calc(3.2rem + 1px)),
     repeating-linear-gradient(var(--papel) 0,var(--papel) 31px,
       var(--pauta) 31px,var(--pauta) 32px)}
-.cabecalho{max-width:68rem;margin:0 auto;padding:2rem 1.25rem 1.25rem 4.2rem;
+.capa-caderno,.cabecalho{max-width:68rem;margin:0 auto;padding:2rem 1.25rem 1.25rem 4.2rem;
   border-bottom:3px double var(--tinta)}
-.chapeu{font-family:var(--fonte-numero);letter-spacing:.14em;
+.folha-identificacao,.chapeu{font-family:var(--fonte-numero);letter-spacing:.14em;
   text-transform:uppercase;font-size:.78rem;color:var(--vermelho-escuro);
   font-weight:bold;margin:0}
 h1{font-family:var(--fonte-titulo);font-size:clamp(2.4rem,7vw,4.2rem);
   line-height:1.02;margin:.35rem 0;color:var(--tinta)}
 h1 span{color:var(--verde-escuro);text-decoration:underline;
   text-decoration-color:var(--vermelho);text-decoration-thickness:4px}
-.lide{max-width:48rem;font-size:1.08rem}
+.resumo-capa,.lide{max-width:48rem;font-size:1.08rem}
 nav{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1.1rem;
   border-top:1px solid var(--tinta);padding-top:.7rem}
 nav a{color:var(--tinta);font-weight:bold;text-decoration:none;
@@ -38,29 +38,29 @@ nav a{color:var(--tinta);font-weight:bold;text-decoration:none;
   font-family:var(--fonte-numero)}
 nav a:hover,nav a:focus{color:var(--vermelho-escuro);text-decoration:underline}
 main{max-width:68rem;margin:0 auto;padding:1rem 1.25rem 3rem 4.2rem}
-.folha{background:rgba(255,253,246,.88);border:1px solid var(--linha);
+.lancamento-caderno,.folha{background:rgba(255,253,246,.88);border:1px solid var(--linha);
   border-radius:var(--raio);padding:1.2rem 1.3rem;margin:1.2rem 0}
 h2{font-family:var(--fonte-titulo);font-size:1.45rem;margin:.2rem 0 .8rem;
   border-bottom:2px solid var(--tinta);padding-bottom:.35rem}
-.numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+.extrato-resumo{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
   gap:1rem;margin:1rem 0}
-.numero{background:var(--papel-claro);border:1px solid var(--linha);
+.linha-extrato{background:var(--papel-claro);border:1px solid var(--linha);
   border-top:5px solid var(--tinta);padding:.9rem 1rem}
-.numero.verde{border-top-color:var(--verde)}
-.numero.vermelho{border-top-color:var(--vermelho)}
-.numero b{font-family:var(--fonte-numero);font-size:2.1rem;
+.linha-extrato.verde{border-top-color:var(--verde)}
+.linha-extrato.vermelho{border-top-color:var(--vermelho)}
+.linha-extrato b{font-family:var(--fonte-numero);font-size:2.1rem;
   color:var(--tinta);display:block;line-height:1.1}
-.numero.verde b{color:var(--verde-escuro)}
-.numero.vermelho b{color:var(--vermelho-escuro)}
-.numero p{margin:.5rem 0 0}
-.campo{display:block;font-weight:bold;margin:.7rem 0}
-.campo select{display:block;width:100%;max-width:26rem;margin-top:.3rem;
+.linha-extrato.verde b{color:var(--verde-escuro)}
+.linha-extrato.vermelho b{color:var(--vermelho-escuro)}
+.linha-extrato p{margin:.5rem 0 0}
+.cenario-campo{display:block;font-weight:bold;margin:.7rem 0}
+.cenario-campo select{display:block;width:100%;max-width:26rem;margin-top:.3rem;
   padding:.55rem .7rem;font:inherit;background:var(--papel-claro);
   border:1.5px solid var(--tinta);border-radius:var(--raio);
   color:var(--tinta);min-height:44px}
-.campo select:focus{outline:3px solid var(--verde);outline-offset:1px}
-.erro{color:var(--vermelho-escuro);font-weight:bold;min-height:1.4em}
-.veredito{border-left:6px solid var(--verde);
+.cenario-campo select:focus{outline:3px solid var(--verde);outline-offset:1px}
+.erro-caderno{color:var(--vermelho-escuro);font-weight:bold;min-height:1.4em}
+.veredito-caderno{border-left:6px solid var(--verde);
   background:var(--destaque);padding:.9rem 1.1rem;margin:1rem 0;
   font-size:1.05rem}
 .barra-linha{margin:.85rem 0}
@@ -74,14 +74,14 @@ h2{font-family:var(--fonte-titulo);font-size:1.45rem;margin:.2rem 0 .8rem;
 .barra.verde{background:var(--verde)}
 .barra.vermelha{background:var(--vermelho)}
 .barra-nota{font-size:.88rem;color:var(--tinta-suave);margin-top:.2rem}
-.acoes{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.exportacoes-caderno{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
 button{font:inherit;font-weight:bold;cursor:pointer;min-height:44px;
   background:var(--tinta);color:#fff;border:2px solid var(--tinta);
   border-radius:var(--raio);padding:.55rem 1rem}
 button:hover,button:focus{background:var(--verde-escuro);
   border-color:var(--verde-escuro)}
-.nota{color:var(--tinta-suave);font-size:.93rem}
-.aviso{background:#faf0e8;border:1px solid var(--vermelho)}
+.nota-margem,.nota{color:var(--tinta-suave);font-size:.93rem}
+.ressalva-caderno{background:#faf0e8;border:1px solid var(--vermelho)}
 footer{max-width:68rem;margin:0 auto;padding:1.2rem 1.2rem 1.2rem 4.2rem;
   border-top:3px double var(--tinta);color:var(--tinta-suave)}
 a{color:var(--verde-escuro)}
@@ -90,17 +90,52 @@ code{font-family:var(--fonte-numero);font-size:.92em}
 @media (max-width:40rem){
   h2{font-size:1.2rem}
   .barra-rotulo{flex-direction:column;gap:0}
-  .folha{padding:1rem .9rem}
-  .cabecalho,main,footer{padding-left:1.25rem}
+  .lancamento-caderno,.lancamento-caderno,.folha{padding:1rem .9rem}
+  .capa-caderno,.cabecalho,main,footer{padding-left:1.25rem}
   body{background-image:
     repeating-linear-gradient(var(--papel) 0,var(--papel) 31px,
       var(--pauta) 31px,var(--pauta) 32px)}
 }
-.carregando{font-weight:bold;color:var(--vermelho-escuro)}
-.carregando-skeleton{display:grid;gap:.6rem;margin:.8rem 0}
-.carregando-skeleton span{display:block;height:1.35rem;background:#e9e2cf;
+.carregando-caderno{font-weight:bold;color:var(--vermelho-escuro)}
+.carregando-caderno-skeleton{display:grid;gap:.6rem;margin:.8rem 0}
+.carregando-caderno-skeleton span{display:block;height:1.35rem;background:#e9e2cf;
   animation:carregando-pulso 1.2s ease-in-out infinite alternate}
-.carregando-skeleton span:nth-child(2){width:72%}
-.carregando-skeleton span:nth-child(3){width:54%}
+.carregando-caderno-skeleton span:nth-child(2){width:72%}
+.carregando-caderno-skeleton span:nth-child(3){width:54%}
 @keyframes carregando-pulso{from{opacity:.5}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.carregando-skeleton span{animation:none}}
+@media(prefers-reduced-motion:reduce){.carregando-caderno-skeleton span{animation:none}}
+
+/* Composição AUD-01 (19/12/2026): razão contábil com índice lateral,
+   resumo como extrato em linhas e cada seção como lançamento com o
+   título no trilho da margem. */
+.capa-caderno{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:3rem;align-items:end}
+.capa-caderno .folha-identificacao{grid-column:1/-1}
+.capa-caderno h1{margin-bottom:0}
+.resumo-capa{margin:0}
+main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2rem;align-items:start}
+.indice-caderno{position:sticky;top:1.5rem;padding-top:1.2rem}
+.indice-titulo{font-family:var(--fonte-numero);text-transform:uppercase;letter-spacing:.12em;
+  font-size:.75rem;font-weight:bold;color:var(--vermelho-escuro);margin:0 0 .7rem}
+.indice-lista{display:grid;gap:.15rem;border-top:2px solid var(--tinta);padding-top:.7rem;margin:0}
+.indice-lista a{padding:.45rem .2rem;border-bottom:1px dotted var(--linha)}
+.folhas-caderno{min-width:0}
+.lancamento-caderno{display:grid;grid-template-columns:11.5rem minmax(0,1fr);column-gap:2rem}
+.lancamento-caderno>h2{grid-row:1/span 20;border-bottom:0;border-right:2px solid var(--tinta);
+  padding:0 1rem 0 0;align-self:start;position:sticky;top:1.5rem}
+.lancamento-caderno>*:not(h2){grid-column:2;min-width:0}
+.extrato-resumo{display:block;border-top:2px solid var(--tinta)}
+.linha-extrato{display:grid;grid-template-columns:minmax(180px,.8fr) 1.6fr;gap:1.5rem;align-items:baseline;
+  background:transparent;border:0;border-bottom:1px dotted var(--tinta);padding:.9rem .2rem}
+.linha-extrato.verde,.linha-extrato.vermelho{border-top:0}
+.linha-extrato p{margin:0}
+@media(max-width:860px){
+  .capa-caderno{grid-template-columns:1fr}
+  main{grid-template-columns:1fr}
+  .indice-caderno{position:static;padding-top:.5rem}
+  .indice-lista{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+  .lancamento-caderno{grid-template-columns:1fr}
+  .lancamento-caderno>h2{grid-row:auto;border-right:0;border-bottom:2px solid var(--tinta);
+    padding:0 0 .35rem;position:static}
+  .lancamento-caderno>*:not(h2){grid-column:1}
+  .linha-extrato{grid-template-columns:1fr;gap:.3rem}
+}
