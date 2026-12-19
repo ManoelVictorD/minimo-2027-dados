@@ -1,0 +1,7 @@
+grupo;quantidade;regra;nota
+Benefícios do INSS no piso;30600000;piso;30,6 milhões de benefícios de até um salário mínimo passam ao novo piso na folha de janeiro de 2027
+Valor do BPC/Loas;;piso;O benefício assistencial vale exatamente um salário mínimo. Já está dentro dos 30,6 milhões, não somar de novo
+Limite de renda per capita do BPC;;bpc_renda;Renda média familiar por pessoa de até 25% do salário mínimo para ter direito ao BPC
+Contribuição do MEI ao INSS;;mei;5% do salário mínimo por mês, sem os adicionais de ICMS e ISS do DAS
+Parcela mínima do seguro-desemprego;;piso;Nenhuma parcela do seguro-desemprego fica abaixo do salário mínimo
+Benefícios acima do piso;12169311;acima_piso;Corrigidos apenas pelo INPC acumulado de 2026, percentual divulgado em janeiro de 2027. Fora do custo do piso

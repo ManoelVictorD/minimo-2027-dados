@@ -1,0 +1,33 @@
+{
+  "ids": [
+    "conteudo",
+    "manchete",
+    "grafico-grupos",
+    "grupos",
+    "grafico-deltas",
+    "custo",
+    "lista-premissas",
+    "sensibilidade",
+    "cenario-select",
+    "erro-explorador",
+    "resultado-explorador",
+    "grafico-sensibilidade",
+    "exportar-csv",
+    "exportar-json",
+    "exportar-texto"
+  ],
+  "titulos": [
+    "1",
+    "2",
+    "2",
+    "2",
+    "2",
+    "2"
+  ],
+  "h1": 1,
+  "viewports": [
+    "1440x900",
+    "768x1024",
+    "390x844"
+  ]
+}

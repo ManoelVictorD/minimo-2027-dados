@@ -1,0 +1,219 @@
+{
+  "abono_limite_2027": "R$ 2.874,00",
+  "beneficios_acima_piso": 12169311,
+  "beneficios_no_piso": 30600000,
+  "beneficios_total": 42800000,
+  "bpc_renda_2026": "R$ 405,25",
+  "bpc_renda_2027": "R$ 435,75",
+  "custo_anual_12": "R$ 44,8 bilhões",
+  "custo_anual_12_centavos": 4479840000000,
+  "custo_anual_13": "R$ 48,5 bilhões",
+  "custo_anual_13_centavos": 4853160000000,
+  "custo_mensal": "R$ 3,7 bilhões",
+  "custo_mensal_centavos": 373320000000,
+  "custo_por_real_anual_12": "R$ 0,4 bilhões",
+  "custo_por_real_anual_12_centavos": 36720000000,
+  "delta": "R$ 122,00",
+  "delta_centavos": 12200,
+  "fonte": {
+    "coletado_em": "2026-12-19",
+    "consultas": [
+      "salário mínimo 2027 R$ 1.743 confirmacao Ministerio do Planejamento 11/12/2026",
+      "30,6 milhões de benefícios INSS até um salário mínimo 42,8 milhões",
+      "MEI 5% salário mínimo R$ 87,15 BPC renda per capita R$ 435,75"
+    ],
+    "nome": "Ministério do Planejamento e Orçamento e INSS, via imprensa de 11/12/2026 (INPC de novembro do IBGE); PLOA 2027",
+    "snapshot_sha256": "933950e0dc7c56f4da4f2f4d95b85d7756275becd73f895cc0cd9891c420d6bd"
+  },
+  "mei_2026": "R$ 81,05",
+  "mei_2027": "R$ 87,15",
+  "minimo_2026": "R$ 1.621,00",
+  "minimo_2026_centavos": 162100,
+  "minimo_2027": "R$ 1.743,00",
+  "minimo_2027_centavos": 174300,
+  "pct_no_piso": 71.5,
+  "por_grupo": [
+    {
+      "delta": "R$ 122,00",
+      "delta_centavos": 12200,
+      "grupo": "Benefícios do INSS no piso",
+      "nota": "30,6 milhões de benefícios de até um salário mínimo passam ao novo piso na folha de janeiro de 2027",
+      "quantidade": 30600000,
+      "regra": "piso",
+      "valor_2026": "R$ 1.621,00",
+      "valor_2026_centavos": 162100,
+      "valor_2027": "R$ 1.743,00",
+      "valor_2027_centavos": 174300
+    },
+    {
+      "delta": "R$ 122,00",
+      "delta_centavos": 12200,
+      "grupo": "Valor do BPC/Loas",
+      "nota": "O benefício assistencial vale exatamente um salário mínimo. Já está dentro dos 30,6 milhões, não somar de novo",
+      "quantidade": null,
+      "regra": "piso",
+      "valor_2026": "R$ 1.621,00",
+      "valor_2026_centavos": 162100,
+      "valor_2027": "R$ 1.743,00",
+      "valor_2027_centavos": 174300
+    },
+    {
+      "delta": "R$ 30,50",
+      "delta_centavos": 3050,
+      "grupo": "Limite de renda per capita do BPC",
+      "nota": "Renda média familiar por pessoa de até 25% do salário mínimo para ter direito ao BPC",
+      "quantidade": null,
+      "regra": "bpc_renda",
+      "valor_2026": "R$ 405,25",
+      "valor_2026_centavos": 40525,
+      "valor_2027": "R$ 435,75",
+      "valor_2027_centavos": 43575
+    },
+    {
+      "delta": "R$ 6,10",
+      "delta_centavos": 610,
+      "grupo": "Contribuição do MEI ao INSS",
+      "nota": "5% do salário mínimo por mês, sem os adicionais de ICMS e ISS do DAS",
+      "quantidade": null,
+      "regra": "mei",
+      "valor_2026": "R$ 81,05",
+      "valor_2026_centavos": 8105,
+      "valor_2027": "R$ 87,15",
+      "valor_2027_centavos": 8715
+    },
+    {
+      "delta": "R$ 122,00",
+      "delta_centavos": 12200,
+      "grupo": "Parcela mínima do seguro-desemprego",
+      "nota": "Nenhuma parcela do seguro-desemprego fica abaixo do salário mínimo",
+      "quantidade": null,
+      "regra": "piso",
+      "valor_2026": "R$ 1.621,00",
+      "valor_2026_centavos": 162100,
+      "valor_2027": "R$ 1.743,00",
+      "valor_2027_centavos": 174300
+    },
+    {
+      "delta": "percentual do INPC",
+      "delta_centavos": null,
+      "grupo": "Benefícios acima do piso",
+      "nota": "Corrigidos apenas pelo INPC acumulado de 2026, percentual divulgado em janeiro de 2027. Fora do custo do piso",
+      "quantidade": 12169311,
+      "regra": "acima_piso",
+      "valor_2026": "só INPC",
+      "valor_2026_centavos": null,
+      "valor_2027": "só INPC",
+      "valor_2027_centavos": null
+    }
+  ],
+  "premissas": [
+    "Todos os 30,6 milhões de benefícios no piso recebem exatamente um salário mínimo.",
+    "Quantidade de benefícios constante ao longo de 2027, sem crescimento vegetativo.",
+    "Cenário de 12 pagamentos não conta décimo terceiro; o de 13 conta para todos, inclusive o BPC, que na prática não paga décimo terceiro. A verdade fica entre os dois.",
+    "Quantidades de 30,6 e 42,8 milhões são arredondadas na fonte; o custo herda essa aproximação.",
+    "Benefícios acima do piso, fora do custo: corrigidos só pelo INPC de 2026.",
+    "MEI conta só os 5% do INSS, sem ICMS e ISS do DAS."
+  ],
+  "qualidade": {
+    "grupos_sem_quantidade_publicada": 4,
+    "parametros": 11,
+    "parametros_com_fonte_e_data": 11,
+    "premissas_declaradas": 2,
+    "total_grupos": 6
+  },
+  "sensibilidade_12": [
+    {
+      "cenario": "R$ 10 abaixo do confirmado",
+      "custo_anual": "R$ 41,1 bilhões",
+      "custo_anual_centavos": 4112640000000,
+      "delta": "R$ 112,00",
+      "delta_centavos": 11200,
+      "piso": "R$ 1.733,00",
+      "piso_centavos": 173300
+    },
+    {
+      "cenario": "PLOA de agosto de 2026",
+      "custo_anual": "R$ 44,1 bilhões",
+      "custo_anual_centavos": 4406400000000,
+      "delta": "R$ 120,00",
+      "delta_centavos": 12000,
+      "piso": "R$ 1.741,00",
+      "piso_centavos": 174100
+    },
+    {
+      "cenario": "Confirmado em 11/12/2026",
+      "custo_anual": "R$ 44,8 bilhões",
+      "custo_anual_centavos": 4479840000000,
+      "delta": "R$ 122,00",
+      "delta_centavos": 12200,
+      "piso": "R$ 1.743,00",
+      "piso_centavos": 174300
+    },
+    {
+      "cenario": "R$ 10 acima do confirmado",
+      "custo_anual": "R$ 48,5 bilhões",
+      "custo_anual_centavos": 4847040000000,
+      "delta": "R$ 132,00",
+      "delta_centavos": 13200,
+      "piso": "R$ 1.753,00",
+      "piso_centavos": 175300
+    },
+    {
+      "cenario": "R$ 50 acima do confirmado",
+      "custo_anual": "R$ 63,2 bilhões",
+      "custo_anual_centavos": 6315840000000,
+      "delta": "R$ 172,00",
+      "delta_centavos": 17200,
+      "piso": "R$ 1.793,00",
+      "piso_centavos": 179300
+    }
+  ],
+  "sensibilidade_13": [
+    {
+      "cenario": "R$ 10 abaixo do confirmado",
+      "custo_anual": "R$ 44,6 bilhões",
+      "custo_anual_centavos": 4455360000000,
+      "delta": "R$ 112,00",
+      "delta_centavos": 11200,
+      "piso": "R$ 1.733,00",
+      "piso_centavos": 173300
+    },
+    {
+      "cenario": "PLOA de agosto de 2026",
+      "custo_anual": "R$ 47,7 bilhões",
+      "custo_anual_centavos": 4773600000000,
+      "delta": "R$ 120,00",
+      "delta_centavos": 12000,
+      "piso": "R$ 1.741,00",
+      "piso_centavos": 174100
+    },
+    {
+      "cenario": "Confirmado em 11/12/2026",
+      "custo_anual": "R$ 48,5 bilhões",
+      "custo_anual_centavos": 4853160000000,
+      "delta": "R$ 122,00",
+      "delta_centavos": 12200,
+      "piso": "R$ 1.743,00",
+      "piso_centavos": 174300
+    },
+    {
+      "cenario": "R$ 10 acima do confirmado",
+      "custo_anual": "R$ 52,5 bilhões",
+      "custo_anual_centavos": 5250960000000,
+      "delta": "R$ 132,00",
+      "delta_centavos": 13200,
+      "piso": "R$ 1.753,00",
+      "piso_centavos": 175300
+    },
+    {
+      "cenario": "R$ 50 acima do confirmado",
+      "custo_anual": "R$ 68,4 bilhões",
+      "custo_anual_centavos": 6842160000000,
+      "delta": "R$ 172,00",
+      "delta_centavos": 17200,
+      "piso": "R$ 1.793,00",
+      "piso_centavos": 179300
+    }
+  ],
+  "variacao_pct": 7.53
+}

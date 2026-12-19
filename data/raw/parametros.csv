@@ -1,0 +1,12 @@
+chave;valor;unidade;fonte;data_fonte;tipo;nota
+minimo_2026_centavos;162100;centavos;Ministério do Planejamento e Orçamento via imprensa de 11/12/2026;2026-12-11;publicado;Piso vigente em 2026
+minimo_2027_centavos;174300;centavos;Ministério do Planejamento e Orçamento após INPC de novembro do IBGE;2026-12-11;publicado;Valor calculado de R$ 1.742,77 arredondado para o real inteiro seguinte
+minimo_2027_ploa_centavos;174100;centavos;Projeto de Lei Orçamentária Anual de 2027 enviado ao Congresso em agosto de 2026;2026-08-31;publicado;Previsão anterior do PLOA, R$ 2 abaixo do valor confirmado
+beneficios_total;42800000;benefícios;INSS via imprensa de 11/12/2026;2026-12-11;publicado;Mais de 42,8 milhões de benefícios previdenciários e assistenciais (arredondado na fonte)
+beneficios_no_piso;30600000;benefícios;INSS via imprensa de 11/12/2026;2026-12-11;publicado;Benefícios de até um salário mínimo (arredondado na fonte)
+beneficios_acima_piso;12169311;benefícios;INSS via imprensa de 11/12/2026;2026-12-11;publicado;Benefícios acima do piso, corrigidos apenas pelo INPC acumulado de 2026
+mei_aliquota_bp;500;pontos-base;Regra de contribuição do MEI ao INSS (5% do salário mínimo);2026-12-11;regra;5% sobre o salário mínimo, sem os adicionais de ICMS e ISS do DAS
+bpc_renda_per_capita_bp;2500;pontos-base;Regra do BPC/Loas (renda familiar per capita de até 25% do salário mínimo);2026-12-11;regra;Limite de renda média familiar por pessoa para o BPC
+abono_limite_2027_centavos;287400;centavos;Regra do abono salarial PIS/Pasep corrigida pelo INPC;2026-12-11;publicado;Não segue o salário mínimo: correção de 3,90% pelo INPC de janeiro a dezembro de 2025
+pagamentos_base;12;pagamentos no ano;Premissa deste estudo;2026-12-19;premissa;Cenário sem décimo terceiro (o BPC não paga décimo terceiro)
+pagamentos_com_decimo;13;pagamentos no ano;Premissa deste estudo;2026-12-19;premissa;Cenário com décimo terceiro para todos os benefícios no piso

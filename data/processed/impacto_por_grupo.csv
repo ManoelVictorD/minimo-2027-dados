@@ -1,0 +1,7 @@
+grupo;regra;quantidade;valor_2026_centavos;valor_2027_centavos;delta_centavos
+Benefícios do INSS no piso;piso;30600000;162100;174300;12200
+Valor do BPC/Loas;piso;;162100;174300;12200
+Limite de renda per capita do BPC;bpc_renda;;40525;43575;3050
+Contribuição do MEI ao INSS;mei;;8105;8715;610
+Parcela mínima do seguro-desemprego;piso;;162100;174300;12200
+Benefícios acima do piso;acima_piso;12169311;;;

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="O salário mínimo de 2027 em dados: R$ 1.743 a partir de janeiro, 30,6 milhões de benefícios no piso, custo anual estimado com premissas explícitas, impacto por grupo e sensibilidade a cenários. Análise reproduzível DuckDB e Polars.">
+<title>Mínimo 2027 em Dados: o caderno de contas do piso de R$ 1.743</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta property="og:title" content="Mínimo 2027 em Dados">
+<meta property="og:description" content="R$ 1.743 em 2027: 30,6 milhões de benefícios no piso, custo com premissas explícitas e análise reproduzível.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1d3f6e">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <p class="chapeu">Caderno de contas públicas · folha nº 1 · parâmetros de 11/12/2026</p>
+  <h1>Mínimo 2027 <span>em Dados</span></h1>
+  <p class="lide">O piso sobe de <strong>R$ 1.621</strong> para
+  <strong>R$ 1.743</strong> em janeiro de 2027, diferença de
+  <strong>R$ 122 (7,53%)</strong> confirmada pelo Ministério do
+  Planejamento e Orçamento após o INPC de novembro do IBGE. São
+  <strong>30,6 milhões de benefícios</strong> de até um salário
+  mínimo, 71,5% de tudo que o INSS paga. Este caderno faz a conta
+  inteira, com cada premissa escrita na margem: quanto custa, quem
+  sente e o que muda se o piso fosse outro.</p>
+  <nav aria-label="Seções">
+    <a href="#manchete">A conta</a>
+    <a href="#grupos">Por grupo</a>
+    <a href="#custo">Custo anual</a>
+    <a href="#sensibilidade">Sensibilidade</a>
+    <a href="metodologia.html">Metodologia</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+</header>
+
+<main id="conteudo">
+<section id="manchete" class="folha">
+  <h2>1 · A conta em números</h2>
+  <div class="numeros">
+    <article class="numero"><b>R$ 1.743</b><p>novo piso a partir de
+    1º de janeiro de 2027. O cálculo deu R$ 1.742,77 e a regra
+    arredonda para o real inteiro seguinte. A previsão do PLOA era
+    R$ 1.741.</p></article>
+    <article class="numero verde"><b>30,6 milhões</b><p>de benefícios
+    de até um salário mínimo, de um total de mais de 42,8 milhões
+    previdenciários e assistenciais. Os outros 12.169.311, acima do
+    piso, sobem só pelo INPC de 2026.</p></article>
+    <article class="numero vermelho"><b>R$ 44,8 bilhões</b><p>custo
+    estimado do reajuste em 12 pagamentos, ou R$ 48,5 bilhões em 13.
+    Cada R$ 1 a mais no piso custa cerca de R$ 367,2 milhões por ano
+    só nos benefícios no piso.</p></article>
+  </div>
+  <div id="grafico-grupos" role="img" aria-label="Gráfico de barras do valor mensal de 2027 por grupo">
+    <p class="carregando" role="status">Carregando as contas…</p>
+    <div class="carregando-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+  </div>
+  <p class="nota">Fonte de todas as séries desta página: Ministério
+  do Planejamento e Orçamento e INSS, divulgação de 11/12/2026,
+  snapshot versionado em <code>data/raw/</code> com fonte e data por
+  linha. Quantidades de 30,6 e 42,8 milhões são arredondadas na
+  fonte e tratadas como aproximação declarada.</p>
+</section>
+
+<section id="grupos" class="folha">
+  <h2>2 · Quem sente: impacto por grupo</h2>
+  <p>O piso não mexe só com quem ganha salário mínimo. O BPC/Loas
+  vale exatamente um piso, o limite de renda para entrar nele é 25%
+  do piso, o MEI recolhe 5% do piso ao INSS e nenhuma parcela do
+  seguro-desemprego fica abaixo dele. O abono do PIS/Pasep é a
+  exceção: segue o INPC, com limite de R$ 2.874 em 2027.</p>
+  <div id="grafico-deltas" role="img" aria-label="Gráfico de barras da diferença mensal por grupo"></div>
+  <p class="nota">Leitura: quem está no piso ganha R$ 122 por mês.
+  O limite de renda do BPC sobe R$ 30,50, para R$ 435,75 por pessoa
+  da família. O MEI paga R$ 6,10 a mais por mês, R$ 87,15 no total
+  da parte do INSS, sem ICMS e ISS do DAS.</p>
+</section>
+
+<section id="custo" class="folha">
+  <h2>3 · Quanto custa: a conta com a premissa na margem</h2>
+  <p><strong>R$ 122 vezes 30,6 milhões</strong> dá cerca de
+  <strong>R$ 3,7 bilhões por mês</strong>. Em 12 pagamentos,
+  <strong>R$ 44,8 bilhões</strong>; em 13, com décimo terceiro para
+  todos, <strong>R$ 48,5 bilhões</strong>. A verdade fica entre os
+  dois, porque o BPC está dentro dos 30,6 milhões e não paga décimo
+  terceiro. Nenhuma premissa fica escondida:</p>
+  <ul id="lista-premissas"></ul>
+  <p class="nota">Dinheiro calculado em centavos inteiros, com
+  DuckDB e Polars conferindo o mesmo custo por caminhos
+  independentes. Divergência entre as engines reprova o build.</p>
+</section>
+
+<section id="sensibilidade" class="folha">
+  <h2>4 · E se o piso fosse outro: sensibilidade</h2>
+  <p>Escolha o cenário e veja o custo anual estimado na mesma base
+  de 30,6 milhões de benefícios. O cenário do PLOA mostra o efeito
+  dos R$ 2 que separavam a previsão de agosto do valor confirmado.</p>
+  <label class="campo">Cenário do piso
+    <select id="cenario-select"></select>
+  </label>
+  <p id="erro-explorador" class="erro" aria-live="polite"></p>
+  <div id="resultado-explorador" aria-live="polite">
+    <p class="carregando" role="status">Carregando o explorador…</p>
+  </div>
+  <div id="grafico-sensibilidade" role="img" aria-label="Gráfico de barras do custo anual por cenário de piso"></div>
+  <div class="acoes">
+    <button id="exportar-csv" type="button">Exportar impacto por grupo (CSV)</button>
+    <button id="exportar-json" type="button">Exportar métricas (JSON)</button>
+    <button id="exportar-texto" type="button">Exportar resumo (texto)</button>
+  </div>
+  <p class="nota">Exportação gerada no seu navegador, sem coleta.
+  No repositório também há CSV e Parquet em
+  <code>data/processed/</code>. Para reproduzir tudo do zero:
+  <code>python scripts/reproduzir.py</code>.</p>
+</section>
+
+<section class="folha aviso">
+  <h2>O que esta conta não prova</h2>
+  <ul>
+    <li>Não é a despesa oficial de 2027: é estimativa com premissas
+    declaradas sobre quantidades arredondadas na fonte.</li>
+    <li>Quantidade de benefícios muda ao longo do ano; aqui ela fica
+    constante, sem crescimento vegetativo.</li>
+    <li>Quem ganha acima do mínimo no mercado de trabalho, estados e
+    municípios com piso próprio e o efeito em cascata de contratos
+    ficam fora desta conta.</li>
+    <li>O reajuste dos benefícios acima do piso depende do INPC
+    acumulado de 2026, divulgado em janeiro de 2027.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Pipeline reproduzível DuckDB + Polars · snapshot, notebook e
+  exportações no repositório ·
+  <a href="https://github.com/ManoelVictorD/minimo-2027-dados">github.com/ManoelVictorD/minimo-2027-dados</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

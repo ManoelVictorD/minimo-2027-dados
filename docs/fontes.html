@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Fontes do Mínimo 2027 em Dados: Ministério do Planejamento e Orçamento, INSS, IBGE e PLOA 2027, com data de cada parâmetro.">
+<title>Fontes: Mínimo 2027 em Dados</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta name="theme-color" content="#1d3f6e">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <p class="chapeu">Caderno de contas públicas · fontes</p>
+  <h1>Fontes</h1>
+  <nav aria-label="Seções">
+    <a href="index.html">A conta</a>
+    <a href="metodologia.html">Metodologia</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="folha">
+  <h2>De onde veio cada número</h2>
+  <ul>
+    <li><strong>Piso de R$ 1.743 em 2027 e R$ 1.621 em 2026:</strong>
+    Ministério do Planejamento e Orçamento, confirmação de
+    11/12/2026 após o INPC de novembro do IBGE. Valor calculado de
+    R$ 1.742,77, arredondado para o real inteiro seguinte, reajuste
+    de R$ 122.</li>
+    <li><strong>Previsão de R$ 1.741:</strong> Projeto de Lei
+    Orçamentária Anual de 2027, enviado ao Congresso em agosto de
+    2026.</li>
+    <li><strong>42,8 milhões de benefícios, 30,6 milhões de até um
+    salário mínimo e 12.169.311 acima do piso:</strong> INSS, na
+    mesma divulgação de 11/12/2026. As duas primeiras quantidades
+    são arredondadas na fonte.</li>
+    <li><strong>BPC/Loas igual ao piso e limite de renda de 25% do
+    piso (R$ 435,75):</strong> regra do benefício assistencial.</li>
+    <li><strong>MEI recolhe 5% do piso ao INSS (R$ 87,15):</strong>
+    regra de contribuição do microempreendedor individual, sem os
+    adicionais de ICMS e ISS do DAS.</li>
+    <li><strong>Parcela mínima do seguro-desemprego igual ao
+    piso:</strong> regra do benefício.</li>
+    <li><strong>Limite do abono PIS/Pasep de R$ 2.874:</strong>
+    correção de 3,90% pelo INPC de janeiro a dezembro de 2025, sem
+    seguir o salário mínimo.</li>
+  </ul>
+  <p class="nota">Snapshot coletado em 19/12/2026 e versionado em
+  <code>data/raw/</code>, com fonte e data por linha e hash nas
+  métricas. Quando o decreto do piso e o INPC fechado de 2026
+  saírem, o snapshot é atualizado e a conta roda de novo: o
+  controle de frescor reprova snapshot vencido.</p>
+</section>
+</main>
+<footer>
+  <p><a href="index.html">Voltar para a conta</a> ·
+  <a href="https://github.com/ManoelVictorD/minimo-2027-dados">Repositório</a></p>
+</footer>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Metodologia do Mínimo 2027 em Dados: snapshot versionado com fonte e data por linha, dinheiro em centavos, premissas explícitas e cross-check DuckDB e Polars.">
+<title>Metodologia: Mínimo 2027 em Dados</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="elevacao-a11y.css">
+<meta name="theme-color" content="#1d3f6e">
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="cabecalho">
+  <p class="chapeu">Caderno de contas públicas · método</p>
+  <h1>Metodologia</h1>
+  <nav aria-label="Seções">
+    <a href="index.html">A conta</a>
+    <a href="fontes.html">Fontes</a>
+  </nav>
+</header>
+<main id="conteudo">
+<section class="folha">
+  <h2>Snapshot versionado, fonte por linha</h2>
+  <p>Os parâmetros vivem em <code>data/raw/parametros.csv</code> e os
+  grupos em <code>data/raw/grupos.csv</code>. Cada linha carrega
+  fonte, data da fonte e tipo: publicado, regra ou premissa.
+  Parâmetro sem fonte reprova a validação, porque premissa
+  escondida não entra. O manifest registra coleta, consultas e
+  validade de revisão para o controle de frescor.</p>
+  <h2>Dinheiro em centavos, conta conferida duas vezes</h2>
+  <p>Valores monetários são centavos inteiros; alíquotas em
+  pontos-base com Decimal e arredondamento meio para cima. DuckDB
+  e Polars calculam o custo anual por caminhos independentes e
+  divergência reprova o build. Página, relatório sem JavaScript,
+  notebook e exportações CSV e Parquet saem das mesmas métricas:
+  nenhum número é digitado à mão fora do snapshot.</p>
+  <h2>Premissas explícitas</h2>
+  <ul>
+    <li>Todos os 30,6 milhões de benefícios no piso recebem
+    exatamente um salário mínimo.</li>
+    <li>Quantidade de benefícios constante em 2027, sem crescimento
+    vegetativo.</li>
+    <li>Cenário de 12 pagamentos sem décimo terceiro; o de 13 conta
+    para todos, inclusive o BPC, que não paga. A verdade fica entre
+    os dois.</li>
+    <li>Quantidades de 30,6 e 42,8 milhões arredondadas na fonte; o
+    custo herda a aproximação.</li>
+    <li>Benefícios acima do piso fora do custo, corrigidos só pelo
+    INPC de 2026.</li>
+    <li>MEI só com os 5% do INSS, sem ICMS e ISS do DAS.</li>
+  </ul>
+  <h2>Qualidade dos dados</h2>
+  <p>A validação reprova parâmetro duplicado, valor não positivo,
+  fonte vazia, data inválida, piso de 2027 sem superar o de 2026,
+  benefícios no piso acima do total e regra de grupo desconhecida.
+  Quantidade de grupo vazia significa não publicada na fonte, nunca
+  zero: 4 dos 6 grupos não têm quantidade publicada e o BPC não é
+  somado de novo aos 30,6 milhões.</p>
+  <h2>Reproduzir</h2>
+  <p><code>python scripts/reproduzir.py</code> reconstrói métricas,
+  página, relatório e exportações a partir do snapshot. O notebook
+  em <code>notebooks/</code> mostra a mesma conta célula a célula.</p>
+</section>
+</main>
+<footer>
+  <p><a href="index.html">Voltar para a conta</a> ·
+  <a href="https://github.com/ManoelVictorD/minimo-2027-dados">Repositório</a></p>
+</footer>
+<script src="csp-report.js" defer></script>
+</body>
+</html>

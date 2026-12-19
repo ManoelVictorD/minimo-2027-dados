@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-V1D4859iskfxZRs3DlRDNFHYcRzPrprkGwlzmlQGka0='; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>Relatório: o mínimo de 2027 em dados</title>
+<style>body{font-family:Georgia,serif;max-width:60rem;margin:2rem auto;padding:0 1rem;background:#f7f3ea;color:#1d3f6e;line-height:1.55}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #c9bfa8;padding:.4rem;text-align:left}</style>
+</head>
+<body>
+<h1>O mínimo de 2027 em dados</h1>
+<p>Parâmetros coletados em 2026-12-19 de
+Ministério do Planejamento e Orçamento e INSS, via imprensa de 11/12/2026 (INPC de novembro do IBGE); PLOA 2027. O piso sobe de
+<strong>R$ 1.621,00</strong> para
+<strong>R$ 1.743,00</strong>, diferença de
+<strong>R$ 122,00</strong>
+(7,53%). São
+<strong>30,6 milhões</strong> de benefícios no piso. Custo estimado
+do reajuste: <strong>R$ 44,8 bilhões</strong>
+em 12 pagamentos e <strong>R$ 48,5 bilhões</strong>
+em 13 pagamentos, com as premissas abaixo.</p>
+<h2>Impacto por grupo</h2>
+<table><thead><tr><th>Grupo</th><th>2026</th><th>2027</th><th>Diferença</th></tr></thead>
+<tbody>
+<tr><td>Benefícios do INSS no piso</td><td>R$ 1.621,00</td><td>R$ 1.743,00</td><td>R$ 122,00</td></tr>
+<tr><td>Valor do BPC/Loas</td><td>R$ 1.621,00</td><td>R$ 1.743,00</td><td>R$ 122,00</td></tr>
+<tr><td>Limite de renda per capita do BPC</td><td>R$ 405,25</td><td>R$ 435,75</td><td>R$ 30,50</td></tr>
+<tr><td>Contribuição do MEI ao INSS</td><td>R$ 81,05</td><td>R$ 87,15</td><td>R$ 6,10</td></tr>
+<tr><td>Parcela mínima do seguro-desemprego</td><td>R$ 1.621,00</td><td>R$ 1.743,00</td><td>R$ 122,00</td></tr>
+<tr><td>Benefícios acima do piso</td><td>só INPC</td><td>só INPC</td><td>percentual do INPC</td></tr>
+</tbody></table>
+<h2>Sensibilidade do custo anual (12 pagamentos)</h2>
+<table><thead><tr><th>Cenário</th><th>Piso</th><th>Custo anual</th></tr></thead>
+<tbody>
+<tr><td>R$ 10 abaixo do confirmado</td><td>R$ 1.733,00</td><td>R$ 41,1 bilhões</td></tr>
+<tr><td>PLOA de agosto de 2026</td><td>R$ 1.741,00</td><td>R$ 44,1 bilhões</td></tr>
+<tr><td>Confirmado em 11/12/2026</td><td>R$ 1.743,00</td><td>R$ 44,8 bilhões</td></tr>
+<tr><td>R$ 10 acima do confirmado</td><td>R$ 1.753,00</td><td>R$ 48,5 bilhões</td></tr>
+<tr><td>R$ 50 acima do confirmado</td><td>R$ 1.793,00</td><td>R$ 63,2 bilhões</td></tr>
+</tbody></table>
+<h2>Premissas explícitas</h2>
+<ul>
+<li>Todos os 30,6 milhões de benefícios no piso recebem exatamente um salário mínimo.</li>
+<li>Quantidade de benefícios constante ao longo de 2027, sem crescimento vegetativo.</li>
+<li>Cenário de 12 pagamentos não conta décimo terceiro; o de 13 conta para todos, inclusive o BPC, que na prática não paga décimo terceiro. A verdade fica entre os dois.</li>
+<li>Quantidades de 30,6 e 42,8 milhões são arredondadas na fonte; o custo herda essa aproximação.</li>
+<li>Benefícios acima do piso, fora do custo: corrigidos só pelo INPC de 2026.</li>
+<li>MEI conta só os 5% do INSS, sem ICMS e ISS do DAS.</li>
+</ul>
+<p>Limites: quantidades arredondadas na fonte, quantidade de
+benefícios constante e BPC dentro dos 30,6 milhões sem soma dupla.
+Reproduza com <code>python scripts/reproduzir.py</code>.</p>
+</body>
+</html>
