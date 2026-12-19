@@ -10,7 +10,7 @@ Veredito por superfície amarrado ao HEAD do nascimento; referência, decisão e
 | ESP-04 Front-end | PASSA | sem innerHTML nem console, estados completos, arquivos de UI abaixo de 500 linhas |
 | ESP-05 Back-end/API | N/A superfície | sem backend; pipeline offline sobre snapshot versionado |
 | ESP-06 Dados/BI | PASSA | DuckDB e Polars com cross-check, dicionário, qualidade e frescor com gate |
-| ESP-07 Mobile | N/A superfície | página responsiva provada em 390x844; sem app nativo |
+| ESP-07 Mobile | PASSA | página responsiva provada em 390x844; app nativo e PWA instalável N/A por superfície inexistente, ver `docs/MOBILE.md` |
 | ESP-08 Desktop | N/A superfície | sem app desktop |
 | ESP-09 IoT/embarcados | N/A superfície | sem hardware |
 | ESP-10 Cloud/DevOps/SRE | PASSA | Pages por workflow, uptime, frescor agendado, ZAP |
@@ -26,7 +26,7 @@ Veredito por superfície amarrado ao HEAD do nascimento; referência, decisão e
 | ESP-20 Observabilidade | PASSA | uptime com alerta e frescor agendado |
 | ESP-21 ML/IA | N/A superfície | cálculo determinístico auditável, sem ML, decisão registrada |
 
-## Onda G5 — classes novas (2026-12-19)
+## Onda G5: classes novas (2026-12-19)
 
 Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 2026-12-19: CodeQL em matriz com todas as linguagens presentes (`javascript-typescript`, `python`), `queries: security-extended` e `category: "/language:${{ matrix.language }}"` por linguagem, para nenhuma linguagem com código ficar sem SAST e nenhum alerta ficar sem fechamento por falta de análise. Scripts `format-check`/`lint-real` sem TOCTOU onde presentes: travessia por `Dirent`, symlink não seguido e leitura pelo descritor (`openSync` + `readFileSync(fd)`), sem `statSync` antes de ler (CodeQL `js/file-system-race`).
 
@@ -36,4 +36,4 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-08 Arsenal aplicado | PASSA | Regras incorporadas: toda linguagem presente entra na matriz CodeQL; workflow desativado é falha a corrigir na mesma passada, nunca estado aceito |
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
-AUD PASSA — Onda G5, 2026-12-19.
+AUD PASSA: Onda G5, 2026-12-19.

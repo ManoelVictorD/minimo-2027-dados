@@ -1,5 +1,7 @@
 # Mínimo 2027 em Dados
 
+![Tela inicial em desktop, baseline visual versionada](tests/visual-baselines/desktop.png)
+
 O salário mínimo sobe de **R$ 1.621** para **R$ 1.743** em janeiro
 de 2027, diferença de **R$ 122 (7,53%)** confirmada pelo Ministério
 do Planejamento e Orçamento em 11/12/2026, após o INPC de novembro
