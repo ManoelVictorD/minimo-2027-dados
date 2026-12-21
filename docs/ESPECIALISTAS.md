@@ -37,3 +37,14 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA: Onda G5, 2026-12-19.
+
+## Adendo varredura semanal 2026-12-21 — ESP-11
+
+ESP-11 reexercitado no HEAD remoto
+`e5b0b58efce02262a2d6eb37a02394cc4538d81c` (relido antes da edição):
+adversarial/abuse executados em `tests/test_adversarial_abuse_esp11.py`
+(snapshot envenenado, injeção de fórmula em CSV, cálculo fora do
+domínio, XSS em texto do snapshot), com três correções na raiz e
+regressão. ESP-11 PASSA com evidência; detalhe em
+`docs/AUDITORIA-ESPECIALIZADA.md`. A linha ESP-11 da tabela acima
+passa a ter esta evidência executada, não só menção a fuzz.

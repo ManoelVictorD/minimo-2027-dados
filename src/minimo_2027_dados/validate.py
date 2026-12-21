@@ -9,6 +9,7 @@ Quantidade vazia significa "não publicada na fonte", nunca zero.
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 OBRIGATORIOS = {
@@ -28,11 +29,21 @@ REGRAS = {"piso", "bpc_renda", "mei", "acima_piso"}
 TIPOS = {"publicado", "regra", "premissa"}
 
 
+# Teto de sanidade do snapshot (abuso 2026-12-21): maior valor real é
+# 42,8 milhões de benefícios; 10^12 é folga enorme e barra envenenamento
+# com inteiro absurdo que publicaria custo inventado ou travaria o build.
+MAX_INTEIRO_SNAPSHOT = 10**12
+
+
 def _inteiro(valor: str, campo: str) -> int:
-    try:
-        return int((valor or "").strip())
-    except ValueError as exc:
-        raise ValueError(f"{campo}: valor não inteiro {valor!r}") from exc
+    texto = (valor or "").strip()
+    # Estrito: int() aceitaria "1_000" e "+5"; snapshot é formato fechado.
+    if not re.fullmatch(r"-?[0-9]+", texto):
+        raise ValueError(f"{campo}: valor não inteiro {valor!r}")
+    numero = int(texto)
+    if abs(numero) > MAX_INTEIRO_SNAPSHOT:
+        raise ValueError(f"{campo}: valor acima do teto de sanidade do snapshot")
+    return numero
 
 
 def validar_parametros(linhas: list[dict[str, str]]) -> dict[str, int]:
@@ -80,6 +91,10 @@ def validar_grupos(linhas: list[dict[str, str]]) -> dict[str, int]:
         grupo = (linha.get("grupo") or "").strip()
         if not grupo:
             raise ValueError("grupo sem nome")
+        if grupo[0] in "=+@\t\r" or grupo.startswith("-"):
+            # Grupo é exportado em CSV: prefixo de fórmula é injeção em
+            # planilha de quem abre a exportação (abuso 2026-12-21).
+            raise ValueError(f"{grupo}: nome de grupo com prefixo de fórmula")
         if grupo in vistos:
             raise ValueError(f"grupo duplicado no snapshot: {grupo}")
         vistos.add(grupo)

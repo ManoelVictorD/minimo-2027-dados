@@ -11,6 +11,8 @@ from decimal import ROUND_HALF_UP, Decimal
 
 def aplicar_bp(centavos: int, pontos_base: int) -> int:
     """Aplica alíquota em pontos-base sobre centavos, com meio para cima."""
+    if centavos < 0 or not 0 <= pontos_base <= 10_000:
+        raise ValueError("aplicar_bp exige centavos não negativos e bp em [0, 10000]")
     resultado = (Decimal(centavos) * Decimal(pontos_base) / Decimal(10000)).quantize(
         Decimal("1"), rounding=ROUND_HALF_UP
     )

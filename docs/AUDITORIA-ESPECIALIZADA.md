@@ -50,3 +50,35 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA: Onda G5, 2026-12-19.
+
+## Varredura semanal 2026-12-21 — ESP-11 adversarial/abuse exercitado
+
+Motivo: único repo aplicável sem evidência adversarial/abuse case.
+HEAD remoto relido antes da edição:
+`e5b0b58efce02262a2d6eb37a02394cc4538d81c`, snapshot sincronizado.
+Suíte nova `tests/test_adversarial_abuse_esp11.py` (4 testes verdes)
+sobre a superfície real (snapshot CSV → número publicado, exportação
+CSV, página). Abusos que passavam, corrigidos na raiz na mesma passada:
+
+- Inteiro de snapshot sem teto e com formato leniente (`1_000`,
+  `+174300`, dígitos fullwidth, 40 dígitos): envenenamento publicaria
+  custo inventado ou travaria o build. Correção: `_inteiro` estrito
+  `-?[0-9]+` com teto de sanidade 10^12 (maior valor real: 42,8
+  milhões) em `validate.py`.
+- Nome de grupo com prefixo de fórmula (`=`, `+`, `-`, `@`) entrava na
+  exportação CSV: injeção em planilha de quem abre. Correção:
+  `validar_grupos` reprova prefixo de fórmula.
+- `aplicar_bp` aceitava alíquota acima de 100% e centavos negativos.
+  Correção: domínio fechado bp em [0, 10000], centavos não negativos.
+
+Também exercitados e já fail-closed: premissa sem fonte/data, tipo
+inventado, parâmetro duplicado, piso de 2027 abaixo do de 2026,
+benefícios no piso acima do total, regra de grupo inventada,
+quantidade negativa, nota curta, payload XSS em texto do snapshot
+(escape no relatório, `textContent` sem `innerHTML` no front).
+Suíte completa local: 63 testes verdes, 2 skipped preexistentes.
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| ESP-11 Segurança ofensiva | PASSA (exercitado 2026-12-21) | abuse cases acima executados no HEAD `e5b0b58`, correções com regressão |
+| AUD-09 Cético | PASSA | abusos reproduzidos antes da correção e zerados depois |
