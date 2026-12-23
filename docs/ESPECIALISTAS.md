@@ -48,3 +48,5 @@ domínio, XSS em texto do snapshot), com três correções na raiz e
 regressão. ESP-11 PASSA com evidência; detalhe em
 `docs/AUDITORIA-ESPECIALIZADA.md`. A linha ESP-11 da tabela acima
 passa a ter esta evidência executada, não só menção a fuzz.
+
+- ESP-20 Observabilidade e incidente, 2026-12-23: PASSA após reescrita de `docs/RUNBOOK.md` específico da conta do piso, com reprodução DuckDB e Polars, frescor e retificação pública de número errado; a versão anterior reprovou na re-auditoria por semelhança com molde de outros repos.
