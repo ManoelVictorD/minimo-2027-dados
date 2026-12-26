@@ -50,3 +50,7 @@ regressão. ESP-11 PASSA com evidência; detalhe em
 passa a ter esta evidência executada, não só menção a fuzz.
 
 - ESP-20 Observabilidade e incidente, 2026-12-23: PASSA após reescrita de `docs/RUNBOOK.md` específico da conta do piso, com reprodução DuckDB e Polars, frescor e retificação pública de número errado; a versão anterior reprovou na re-auditoria por semelhança com molde de outros repos.
+
+## ESP-01 Produto: passada de 26/12/2026
+
+Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `4476982f6c3f7661a3763123ff6efd5a9b213e33` e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo G da passada de 26/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`: feature toggles com ciclo de vida ou N/A nomeado, árvore de oportunidade e solução com North Star sem telemetria afirmada, Kano com 10 itens nas classes obrigatória, desempenho, atrativa, indiferente e reversa, CD3 com 5 candidatos ordenados, pré-mortem com 5 causas com mitigação, sinal ou decisão e dono, mapeamento de suposições em desejabilidade, viabilidade e factibilidade e mapa de impacto de Gojko Adzic com ator, impacto, entregável e suposição testável. Nenhum número, usuário, métrica ou amostra inventado; hipótese registrada como hipótese. Vereditos existentes das demais disciplinas preservados sem alteração.
