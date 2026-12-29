@@ -24,3 +24,20 @@
   SECURITY.md; encarregado/DPO responde por esse canal.
 - IA Aplicada: quando houver modelo/IA, a interface declara uso,
   limites e revisão humana para decisão sobre pessoa.
+
+## Prazos deste conjunto de dados públicos (29/12/2026)
+
+O pipeline trabalha com números agregados e públicos do reajuste do
+salário mínimo, sem beneficiário identificado, sem CPF e sem conta de
+quem lê a página. Retenção por finalidade: o snapshot versionado fica
+enquanto sustentar o número publicado, porque apagar a fonte apagaria
+a prova da conta; o registro de relatório de violação de CSP fica só
+na sessão do navegador, limitado às últimas 20 ocorrências, e some ao
+fechar a aba. Não há eliminação programada de dado pessoal porque não
+há dado pessoal, e nenhuma hipótese do artigo 16 é usada para guardar
+dado de pessoa. Impacto, artigos 5, XVII, e 38: o risco seria publicar
+agregado que permitisse identificar alguém, o que não ocorre com
+totais nacionais de dezenas de milhões; a mitigação é publicar só
+agregado com premissa explícita. Sem alto risco, sem relatório a
+produzir para a autoridade; se entrar dado por município pequeno ou
+por pessoa, a análise precisa ser refeita antes da publicação.

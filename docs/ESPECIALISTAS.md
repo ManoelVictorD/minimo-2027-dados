@@ -58,3 +58,34 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `4476982f6c3f7661a37
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `8820e3c5a30eb27455bcc6818bc1c724270397ba` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## ESP-08 a ESP-14 em 29/12/2026, sobre a base `ca2338500b5c533bd39c49899fa787d65ed55728`
+
+Produto: a conta reproduzível do piso de 2027, com DuckDB e Polars
+conferindo o mesmo número e página estática de leitura.
+
+- ESP-08, desktop: N/A justificado. Nenhum Electron, nenhuma janela de
+  aplicativo, nenhum preload; a busca em código e manifestos não
+  achou superfície de desktop.
+- ESP-09, IoT: N/A justificado. Não há firmware, sensor nem aparelho;
+  queda de energia e senha de dispositivo não têm onde incidir.
+- ESP-10, cloud e SRE: N/A com decisão registrada. Pipeline de
+  construção mais página estática somam 0 processos residentes; a
+  decisão com números e gatilho está em docs/SLO.md e, sem
+  Kubernetes, PodDisruptionBudget é superfície inexistente.
+- ESP-11, ofensiva: N/A buscado. Sem servidor HTTP, sem parâmetro de
+  consulta, corpo ou cookie e sem limite de uso único disputado em
+  paralelo; a página lê dado já calculado.
+- ESP-12, defensiva e AppSec: PASSA na metade que existe. A versão
+  publicada tem SBOM SPDX com atestação de proveniência na release
+  por tag, verificável por
+  `gh attestation verify sbom.spdx.json --repo ManoelVictorD/minimo-2027-dados`,
+  SSDF PS.2. Autorização por objeto com duas contas é N/A, porque não
+  há contas nem objetos guardados de pessoa alguma.
+- ESP-13, privacidade e LGPD: PASSA. Prazos do snapshot público e do
+  registro de sessão, ausência de dado pessoal e análise de impacto
+  sem alto risco estão no PRIVACY.md, artigos 15, 16, 5 XVII e 38.
+- ESP-14, QA: PASSA. tests/test_esp08_14_2026_12_29.py cobre o caso de
+  uso do custo do reajuste nos fluxos principal, alternativo e de
+  exceção, e a adivinhação de erro em entrada negativa, alíquota fora
+  da faixa, pagamentos zerados e formatação de zero e de negativo.
