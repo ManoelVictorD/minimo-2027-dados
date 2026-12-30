@@ -19,3 +19,13 @@ versionada. Margem para pico e perda de instância não se aplicam sem
 instância; sem Kubernetes, também não há orçamento de interrupção de
 pods. O gatilho de revisão é transformar a consulta em API ou cálculo
 sob demanda no servidor.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Chame alguem quando o piso publicado estiver errado para quem decide
+folha e preco, houver conserto imediato possivel, como corrigir o
+recorte e republicar, e o erro estiver visivel na pagina ou no
+relatorio baixado. Os tres sinais juntos: valor divergente da fonte
+oficial, prazo curto de quem usa o numero e caminho claro de
+correcao. Atraso de fonte nova ainda nao publicada, sem numero errado
+no ar, e assunto de rotina registrada, nao de chamado.

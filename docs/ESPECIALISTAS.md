@@ -89,3 +89,19 @@ conferindo o mesmo número e página estática de leitura.
   uso do custo do reajuste nos fluxos principal, alternativo e de
   exceção, e a adivinhação de erro em entrada negativa, alíquota fora
   da faixa, pagamentos zerados e formatação de zero e de negativo.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Caderno de contas sem fotografia: img, picture, fundo raster e new
+Image foram buscados e nao ha imagem de conteudo, ESP-15 N/A nomeado.
+As quatro paginas, indice, fontes, metodologia e relatorio, ja tem
+titulo proprio e distinto, entao ESP-16 passou na conferencia. O
+unico except silencioso era o do check-links, agora com o motivo do
+arquivo pulado escrito ao lado (ESP-17). Criado .env.example apenas
+com o sinal de CI que o lint le, pois o painel estatico nao guarda
+segredo, e o .gitignore passou a fechar .env e variantes com excecao
+do exemplo (ESP-18). ESP-19 ja estava correto: dependency review so
+em pull_request, severidade alta bloqueando, action por SHA completo.
+ESP-20 mora no SLO e trata de piso publicado errado. Sem treino, sem
+inferencia e sem modelo local na busca executada, ESP-21 fica N/A: os
+numeros vem de fonte versionada, nao de previsao.
