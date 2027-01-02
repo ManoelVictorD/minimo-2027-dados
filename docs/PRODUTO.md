@@ -140,3 +140,116 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## Escolha, prazo, pontuação, metas e jornada, 02/01/2027
+
+### Análise conjunta de escolha
+
+Decisão que esta análise sustenta: montar a edição mantida da conta do piso sem adivinhar o que redação, escritório contábil e equipe de estudos valorizam quando citam o impacto do reajuste de janeiro de 2027. Em vez de perguntar atributo por atributo, a pessoa escolhe entre perfis completos combinados, e a troca aceita em cada escolha revela o peso de cada atributo.
+Quem escolhe: jornalista, contador e gestor que precisam citar quanto o piso de R$ 1.743 custa e quem recebe, e hoje dependem de manchete solta sem premissa visível. Só entra na amostra quem vive a situação descrita, com triagem registrada junto das respostas.
+Atributos e níveis, tirados do produto real e das candidatas registradas neste documento:
+
+- cobertura por grupo: INSS no piso, BPC/Loas, MEI e seguro-desemprego com abono PIS/Pasep ao lado; ou só INSS e BPC; ou total agregado sem grupo.
+- premissas e sensibilidade: premissas explícitas com cenários de 12 e 13 pagamentos e custo por real a mais; ou premissas listadas sem cenário; ou número único sem premissa.
+- formato de entrega: painel com CSV, Parquet e relatório sem JavaScript; ou só painel; ou só planilha exportada.
+- atualização da base: a cada INPC mensal com projeção do piso seguinte; ou só no reajuste anual; ou edição única de janeiro de 2027.
+- preço da edição mantida por ano: menor, intermediário ou maior dentro da faixa que a coleta de sensibilidade de preço indicar, sem valor fechado antes dela.
+
+Proibição declarada antes de montar os perfis: nenhum perfil apresenta cenário como previsão oficial nem número sem fonte, data e tipo por linha, porque a conta reproduzível é o produto e não moeda de troca. Combinação proibida não entra em perfil nenhum, nem para testar limite.
+Tarefa de escolha: em cada tarefa, dois ou três perfis completos lado a lado, mais a opção de não escolher nenhum. Estimativa de planejamento: 10 tarefas por pessoa, ordem dos perfis variando entre pessoas e perfil repetido de conferência no meio, sem aviso.
+Hipótese declarada antes da coleta: premissas explícitas com sensibilidade pesam mais que o formato de entrega, e a cobertura dos quatro grupos é tratada como obrigação de citação, não diferencial. Hipótese é aposta registrada, não resultado.
+Amostra alvo: estimativa de planejamento de 25 pessoas válidas do perfil acima, antes de ler qualquer utilidade. Não é contagem de gente já ouvida.
+Leitura, só depois da coleta: utilidades parciais por nível e importância relativa de cada atributo, com a incerteza declarada ao lado. Simulação de perfil novo só dentro dos níveis testados, nunca extrapolando nível que ninguém escolheu. A decisão final cruza utilidade e importância com o custo de construir e manter cada nível e com teste real de uso ou de compra, porque escolha declarada em tarefa não é compra.
+Registro: análise não executada até 02/01/2027, sem coleta, sem respondente e sem utilidade calculada. Nenhum número de demanda, preferência ou preço é afirmado aqui. Quando a coleta rodar, amostra real, tarefas aplicadas, utilidades parciais, importância relativa, simulações dentro dos níveis testados e a decisão tomada entram nesta seção, e a hipótese acima é conferida contra o resultado.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fechado nomeado: o fechamento da edição de janeiro de 2027 até o fim de janeiro de 2027, quando o benefício com o piso novo é pago e a citação precisa estar certa. A data não se move quando o trabalho aperta; quem cede é o escopo, rebaixando ou cortando requisito pelas categorias abaixo. Nenhuma data de cliente, demanda, usuário, métrica ou preço é afirmada como fato: o marco é do próprio produto e a classificação vale para esse prazo.
+Repartição do esforço do prazo, como estimativa de planejamento: Must Have com 55 por cento, no teto de sessenta por cento ou abaixo dele; Should Have com 25 por cento; Could Have com 20 por cento, em torno de vinte por cento como contingência que absorve atraso sem tocar no núcleo. Must Have só entra quando, sem o item, a entrega perde o sentido ou fica ilegal, insegura ou inviável.
+
+#### Must Have, sem o qual a entrega não sai neste prazo
+
+- piso de R$ 1.743 com a regra de arredondamento de R$ 1.742,77 e a fonte do Ministério do Planejamento e Orçamento: sem o valor e a regra, a edição inteira cita o número errado.
+- impacto por grupo com DuckDB e Polars conferindo o mesmo resultado em centavos inteiros: divergência entre motores destruiria a confiança de quem cita.
+- premissas explícitas dos 30,6 milhões de benefícios no piso e dos cenários de pagamento: número sem premissa vira manchete, que é exatamente a dor atacada.
+
+#### Should Have, importante e cortável se o prazo apertar
+
+- sensibilidade do custo por real a mais no piso, hoje cerca de R$ 367,2 milhões por ano: ajuda a discutir reajuste futuro, mas a conta de janeiro já se sustenta sem ela.
+- exportação em CSV e Parquet do impacto por grupo para a equipe cruzar com a própria base: acelera o reuso, sem bloquear a leitura do painel.
+
+#### Could Have, contingência em torno de vinte por cento do esforço
+
+- notebook executado com a mesma conta passo a passo: ensina o método a quem estuda, e entra só com folga no prazo.
+- relatório sem JavaScript para imprimir e arquivar: serve ao arquivo da redação, sem mudar nenhum número.
+
+#### Won't Have this time, exclusão registrada para este prazo
+
+- previsão do piso de 2028 apresentada como valor fechado: o INPC futuro não existe ainda e chutar valor trairia a regra de fonte e data.
+- dado individual de beneficiário ou consulta por CPF: a conta é agregada por desenho e dado pessoal não entra neste produto.
+
+Item novo que aparecer no meio do prazo entra na fila e não empurra a data: quem cede é o escopo, nunca o prazo nomeado acima. Mudança de categoria só com registro datado nesta seção e motivo escrito, para a exclusão registrada não voltar por conversa informal.
+
+### Pontuação RICE das iniciativas candidatas
+
+Janeiro concentra a citação: todo mundo quer o custo do reajuste na semana do pagamento. As candidatas foram pontuadas para esse pico e para a manutenção da base depois dele.
+
+Período nomeado: primeiro trimestre de 2027. Alcance em leituras e citações estimadas no cenário de planejamento: número declarado como estimativa de planejamento para comparar candidatas, nunca métrica de usuário, demanda ou receita afirmada como fato, porque não há medição de uso registrada neste documento. Impacto por pessoa na escala fixa de 3 maciço, 2 alto, 1 médio, 0,5 baixo e 0,25 mínimo. Confiança em 100, 80 ou 50 por cento conforme a evidência da estimativa. Esforço total de produto, design e engenharia em pessoas-mês, com mínimo de meio mês. Fórmula refeita em cada linha: pontuação igual a alcance vezes impacto vezes confiança, dividido pelo esforço.
+
+| Iniciativa candidata | Alcance estimado | Impacto | Confiança | Esforço em pessoas-mês | Pontuação RICE |
+|---|---|---|---|---|---|
+| citação pronta por número, com fonte, data e premissa coladas ao valor copiado | 650 | 2 | 80 por cento | 0,5 | 2080 |
+| atualização mensal com o INPC e projeção declarada do piso seguinte | 700 | 2 | 80 por cento | 1,5 | 746,7 |
+| calculadora por grupo para MEI, BPC e seguro-desemprego com o valor da pessoa | 900 | 1 | 80 por cento | 1 | 720 |
+| série histórica do piso em termos reais com a mesma premissa em todos os anos | 500 | 1 | 80 por cento | 1 | 400 |
+| alerta quando portaria ou índice mudar qualquer parâmetro da base | 400 | 1 | 50 por cento | 1 | 200 |
+
+Motivo de cada estimativa, na mesma ordem da tabela:
+
+- citação pronta por número, com fonte, data e premissa coladas ao valor copiado: número copiado sem origem é como a manchete errada nasce.
+- atualização mensal com o INPC e projeção declarada do piso seguinte: mantém a edição viva entre um reajuste e outro em vez de virar arquivo de janeiro.
+- calculadora por grupo para MEI, BPC e seguro-desemprego com o valor da pessoa: traduz o agregado nacional para a conta de quem recebe ou recolhe.
+- série histórica do piso em termos reais com a mesma premissa em todos os anos: separa ganho real de reposição de inflação na discussão pública.
+- alerta quando portaria ou índice mudar qualquer parâmetro da base: avisa quem citou antes que a base mudou debaixo da citação.
+
+Ordenação resultante: 1º citação pronta por número, com fonte, data e premissa coladas ao valor copiado (2080); 2º atualização mensal com o INPC e projeção declarada do piso seguinte (746,7); 3º calculadora por grupo para MEI, BPC e seguro-desemprego com o valor da pessoa (720); 4º série histórica do piso em termos reais com a mesma premissa em todos os anos (400); 5º alerta quando portaria ou índice mudar qualquer parâmetro da base (200). Limiar de corte deste ciclo: pontuação de 300 ou mais entra no próximo ciclo, o que seleciona 4 de 5 candidatas; abaixo do limiar, a iniciativa fica na fila e só sobe com estimativa nova registrada. A ordem não é regra rígida diante de dependência obrigatória ou item indispensável: item fora da ordem exige motivo escrito e datado nesta seção, e a tabela é reavaliada quando qualquer estimativa mudar.
+
+### OKR do ciclo
+
+O rumo do ciclo é a conta do piso ser citável sem medo: quem copia um número leva junto a origem dele. Alcance bonito com premissa escondida reprova o objetivo inteiro.
+
+Ciclo declarado: primeiro trimestre de 2027. Objetivo qualitativo: quem cita o custo do piso de 2027 cita com fonte, premissa e grupo, sem depender de manchete solta.
+Resultados-chave mensuráveis, cada um com valor de partida verificável no estado atual do produto, meta do ciclo e evidência fácil de conferir. Nenhum cliente, demanda ou métrica de uso é inventado como fato: partida é o que o repositório mostra hoje e meta é compromisso de produto, não promessa a terceiro.
+
+- Resultado-chave 1: grupos com impacto calculado e conferido pelos dois motores. Partida: 4 grupos nomeados, INSS no piso, BPC/Loas, MEI e seguro-desemprego, mais o abono ao lado. Meta: 4 de 4 grupos conferidos a cada atualização da base, sem divergência de centavo. Evidência: saída do comando único de reprodução e suíte verde no CI.
+- Resultado-chave 2: parâmetros da base com fonte, data e tipo preenchidos por linha. Partida: snapshot versionado em data/raw com fonte e data por linha. Meta: 100 por cento das linhas com os três campos, contados a cada versão. Evidência: contagem automática publicada junto da versão dos dados.
+- Resultado-chave 3: cenários de sensibilidade publicados com premissa nomeada. Partida: cenários de 12 e 13 pagamentos e custo por real a mais já existem. Meta: 5 cenários nomeados, incluindo quantidade de benefícios maior e menor. Evidência: relatório gerado com os cenários e as premissas de cada um.
+
+Conferência ao longo do ciclo registrada e datada nesta seção, sem transformar a lista em lista de tarefas: resultado-chave descreve resultado, não atividade. Ao fim do ciclo, nota de 0 a 1 por resultado a partir da evidência, com média em torno de 0,6 a 0,7 tratada como sinal de ambição saudável e nota cheia repetida tratada como meta pouco ambiciosa para o ciclo seguinte. A nota nunca avalia pessoa.
+
+### Mapeamento de histórias do usuário (story mapping, A206)
+
+Pessoa da história: jornalista em fechamento de pauta e contador respondendo cliente no mesmo dia. Começo nomeado: ouvir que o piso subiu para R$ 1.743. Fim nomeado: citar o custo e o valor por grupo com a origem ao lado. A espinha dorsal abaixo conta os passos na ordem em que a pessoa os vive, da esquerda para a direita, cada passo com frase curta de verbo e não nome de funcionalidade. Os detalhes pendurados em cada passo vão de cima para baixo, do indispensável ao refinamento, e os cortes horizontais formam fatias de entrega que atravessam a jornada inteira em vez de entregar uma parte perfeita com o resto faltando.
+
+1. Conferir o valor novo do piso:
+   - ver a regra de arredondamento e a previsão do PLOA ao lado.
+   - conferir a fonte e a data do anúncio.
+2. Enxergar quem recebe no piso:
+   - separar INSS, BPC/Loas, MEI e seguro-desemprego.
+   - ver o abono PIS/Pasep fora da regra do piso.
+3. Testar a premissa da conta:
+   - alternar 12 e 13 pagamentos.
+   - variar o custo por real a mais no piso.
+4. Levar o número para o trabalho:
+   - exportar CSV e Parquet por grupo.
+   - copiar a citação com fonte e data.
+5. Voltar quando a base mudar:
+   - ver o que o INPC do mês mexeu.
+   - reler a edição com o parâmetro novo marcado.
+
+Cortes de entrega, do esqueleto que anda ao refinamento:
+- Esqueleto que anda: conferir o piso, ver os quatro grupos e citar com fonte, de ponta a ponta sem cenário nenhum.
+- Fatia seguinte: testar premissas e exportar por grupo para cruzar com base própria.
+- Fatia posterior: voltar a cada INPC com projeção declarada e alerta de parâmetro mudado.
+
+Lacuna nomeada no mapa: a volta mensal ainda não tem alerta; quem citou em janeiro não é avisado quando o índice mexe na projeção. Lacuna escrita é trabalho visível na fila, nunca passo escondido da jornada. Quando um passo mudar de lugar ou uma fatia for cortada, o mapa é atualizado nesta seção com data e motivo, e a fatia entregue continua atravessando a história do começo ao fim.
